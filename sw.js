@@ -1,5 +1,5 @@
-const CACHE = 'reverso-ortografia-v2';
-const ASSETS = ['./', './index.html', './styles.css', './core.js', './app.js', './data.js', './data-12.js', './icon.svg', './manifest.webmanifest'];
+const CACHE = 'reverso-ortografia-v5';
+const ASSETS = ['./', './index.html', './styles.css', './core.js', './app.js', './data.js', './data-12.js', './data-13.js', './data-14.js', './data-15.js', './icon.svg', './manifest.webmanifest'];
 self.addEventListener('install', event => { event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', event => { event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith('reverso-ortografia-') && key !== CACHE).map(key => caches.delete(key)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', event => {
